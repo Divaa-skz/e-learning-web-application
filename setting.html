@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Settings</title>
+	<style>
+	    body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+		
+		.settings-container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+            padding: 20px;
+            box-sizing: border-box;
+			text-align: center;
+            height: 100vh;
+			padding-bottom: 90px; /* Space for bottom menu */
+			position: relative; /* Ensure child elements stay inside */
+        }
+		
+		.back-button {
+            font-size: 20px;
+            cursor: pointer;
+            position: absolute;
+            top: 40px;
+            left: 20px; /* Position inside the container */
+			color: white;
+        }
+		
+		h2 {
+            text-align: center;
+			margin-top: 40px;
+        }
+		
+		.profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+			margin-top: 40px; /* Increased space between profile pic and name */
+        }
+
+        .profile img {
+            width: 80px;
+			height: 80px;
+            border-radius: 50%;
+			margin-bottom: 20px; /* Added more space between profile pic and name */
+        }
+		
+		.your-name {
+		    text-align: left;
+            color: white;
+            margin-top: 30px;
+            font-size: 14px; /* Smaller size for Your Name */
+        }
+
+        input[type="text"] {
+            width: 95%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #5D6D7E;
+            color: white;
+            text-align: left;
+        }
+		
+		.app-settings {
+            text-align: left;
+            color: white;
+            margin-top: 30px;
+            font-size: 14px; /* Smaller size for App Settings */
+        }
+		
+		.toggle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #5D6D7E;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+		
+		.actions {        
+			width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px; /* Adjust spacing */
+        }
+
+        .actions button {
+            width: 90%; /* Reduce width to fit within the container */
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+			font-size: 16px;
+			max-width: 300px; /* Prevents stretching */
+            text-align: center;
+        }
+		
+		.delete {
+            background: #ff4d4d;
+            color: white;
+        }
+		
+        .logout {
+            background: #555;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+     <div class="settings-container">
+	    <span class="back-button" onclick="history.back()">←</span>
+        <h2>Settings</h2>
+        <div class="profile">
+            <img src="profile-pic.png" alt="Profile Picture">
+		</div>
+		
+		<div class="your-name">
+			<p>Your Name</p>
+            <input type="text" value="Diviya" id="nameInput">
+        </div>
+
+        <div class="app-settings">
+            <p>App Settings</p>
+            <div class="toggle-container">
+                <span>Sound Effects</span>
+                <input type="checkbox" id="soundEffects" checked>
+            </div>
+            <div class="toggle-container">
+                <span>Daily Reminder</span>
+                <input type="checkbox" id="dailyReminder" checked>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <button class="delete" id="deleteAccount">Delete Account</button>
+            <button class="logout" id="logout">Log Out</button>
+        </div>
+    </div>
+
+    <script>
+	    document.getElementById("deleteAccount").addEventListener("click", function() {
+            if (confirm("Are you sure you want to delete your account?")) {
+                alert("Account Deleted!"); 
+                // Add actual delete logic here
+            }
+        });
+
+        document.getElementById("logout").addEventListener("click", function() {
+            alert("Logging out...");
+            window.location.href = "login.html"; // Redirect to login page
+        });
+	</script>
+</body>
+</html>
+		

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Completed Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+			display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;  /* Allow page to grow if needed */
+        }
+        .completed-container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+            padding: 20px;
+            padding-bottom: 90px; /* Space for bottom menu */
+            box-sizing: border-box;
+			color: #D5DBDB; /* Very Light Gray */
+			min-height: 100vh; /* Instead of fixed height */
+        }
+		.header {
+            display: flex;
+            align-items: center;
+        }
+		.back-button {
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .category-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .category-buttons button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #77AFC8;
+            color: white;
+        }
+        .course-card {
+            background: #5D6D7E;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .course-card h3 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+        .course-card button {
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+		
+		/* Bottom Menu - Fixed Position and Correct Sizing */
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+			max-width: 420px; /* Android screen size */
+            background: #34495E;
+            padding: 10px 0; /* Bigger padding */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+			left: 50%;
+            transform: translateX(-50%);
+			border-top: 1px solid #ddd;
+        }
+        .bottom-menu button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            flex: 1;
+			padding: 10px 0; /* Make touch area bigger */
+        }
+    </style>
+</head>
+<body>
+    <div class="completed-container">
+	    <div class="header">
+	        <span class="back-button" onclick="history.back()">←</span>
+            <h2>Completed</h2>
+		</div>
+        <div class="category-buttons">
+		    <a href="completed.html" style="text-decoration: none; color: black; font-weight: bold;">
+            <button>Completed Courses</button>
+			</a>
+        </div>
+		
+		<div id="completed-courses"></div>
+	</div>
+
+    <script>
+        function loadCompletedCourses() {
+            const container = document.getElementById("completed-courses");
+            container.innerHTML = ""; 
+			
+			let completedCourses = JSON.parse(localStorage.getItem("completedCourses")) || [];
+        
+            if (completedCourses.length === 0) {
+                container.innerHTML = "<p>No completed courses yet.</p>";
+                return;
+            }
+            
+            completedCourses.forEach(course => {
+                let div = document.createElement("div");
+                div.classList.add("course-card");
+                div.innerHTML = `
+                    <h3>${course}</h3>
+                    <button onclick="viewResult('${course}')">View Result</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function viewResult(course) {
+            window.location.href = "progress.html";
+        }
+
+        window.onload = loadCompletedCourses;
+    </script>
+    
+    <div class="bottom-menu">
+        <button onclick="window.location.href='home.html'">🏠</button>
+        <button onclick="window.location.href='dashboard.html'">📖</button>
+        <button onclick="window.location.href='messenger.html'">💬</button>
+        <button onclick="window.location.href='profile.html'">👤</button>
+    </div>
+</body>
+</html>

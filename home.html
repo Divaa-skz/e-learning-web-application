@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+			display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Container for the home screen */
+        .container {
+		    width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+			background: #34495E;
+            margin: auto;
+            padding: 20px;
+			padding-bottom: 90px; /* Space for bottom menu */
+            box-sizing: border-box;
+        }
+		
+		/* User Greeting */
+        .greeting {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header {
+		display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+		background: #34495E;
+		color: #D5DBDB; /* Very Light Gray */
+		}
+		
+		.bell-icon {
+            font-size: 20px;
+            cursor: pointer;
+			color: blue; /* Change color to make sure it's visible */
+        }
+
+        /* Section Title */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-top: 20px;
+			color: #D5DBDB; /* Very Light Gray */
+        }
+
+        .see-all {
+            color: #D5DBDB; /* Very Light Gray */
+            cursor: pointer;
+        }
+
+        /* Continue Courses Section */
+        .course-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+			margin-bottom: 30px; /* Space below Continue Course */
+        }
+
+        .course-card {
+            background: #5D6D7E;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .course-card img {
+            width: 80px;
+            height: 90px;
+            border-radius: 8px;
+            margin-right: 10px;
+        }
+
+        /* Explore Section */
+        .explore-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            margin-top: 10px;
+			margin-bottom: 30px; /* Space below Explore Course */
+        }
+
+        .explore-card {
+            background: #5D6D7E;
+            width: 120px;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .explore-card img {
+            width: 100%;
+            border-radius: 8px;
+			height: 70px;
+        }
+
+		/* Quick Actions Container */
+            .quick-actions {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: #5D6D7E;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 420px;
+            margin: 20px auto;
+			margin-bottom: 30px; /* Space before the bottom menu */
+        }
+
+        /* Individual Action Box */
+        .action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .action i {
+            font-size: 24px;
+            color: #77AFC8;
+            margin-bottom: 5px;
+        }
+
+        .action span {
+            font-size: 14px;
+            color: black;
+        }
+
+        /* Bottom Menu - Fixed Position and Correct Sizing */
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+			max-width: 420px; /* Android screen size */
+            background: #34495E;
+            padding: 10px 0; /* Bigger padding */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+			left: 50%;
+            transform: translateX(-50%);
+			border-top: 1px solid #ddd;
+        }
+        .bottom-menu button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            flex: 1;
+			padding: 10px 0; /* Make touch area bigger */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h2>Welcome, <span id="welcome-name">Guest</span>!</h2>
+            <script>
+                // Wait for the page to load before executing the script
+                document.addEventListener("DOMContentLoaded", function() {
+                    // Retrieve the stored username from localStorage
+                    const storedName = localStorage.getItem('userName');
+
+                    // If the name exists and is not empty, update the welcome message
+                    if (storedName && storedName.trim() !== "") {
+                        document.getElementById('welcome-name').textContent = storedName;
+                    }
+                });
+            </script>
+            <i class="fas fa-bell bell-icon" onclick="window.location.href='notification.html'"></i>
+        </div>
+
+        <!-- Continue Courses -->
+        <div class="section-title">
+            <span>Continue Course</span>
+            <span class="see-all">
+			<a href="continue.html" style="text-decoration: none; color: #D5DBDB;">See All</a>
+			<span class="see-all">
+			</span>
+        </div>
+
+
+        <div class="course-container">
+            <div class="course-card">
+                <img src="UIUX.jpg" alt="Course">
+                <div>
+                    <h4>UI/UX Design Essentials</h4>
+                    <p style="color: gray;">Figma, Adobe XD</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explore Section -->
+        <div class="section-title">
+            <span>Explore Course</span>
+            <span class="see-all">
+			<a href="explore.html" style="text-decoration: none; color: #D5DBDB;">See All</a>
+			</span>
+        </div>
+
+        <div class="explore-container">
+            <div class="explore-card">
+                <img src="TypographyandLayoutDesign.jpg" alt="Explore">
+                <h4>Typography and Layout Design</h4>
+                <p style="color: gray;">Visual Communication</p>
+            </div>
+
+            <div class="explore-card">
+                <img src="BrandandIdentityDesign.jpg" alt="Explore">
+                <h4>Branding and Identity</h4>
+                <p style="color: gray;">Brand strategy</p>
+            </div>
+
+            <div class="explore-card">
+                <img src="WebDesignandDevelopment.jpg" alt="Explore">
+                <h4>Web Design and Development</h4>
+                <p style="color: gray;">Web Development</p>
+            </div>
+        </div>
+		
+	    <!-- Quick Actions Section -->
+        <div class="quick-actions">
+            <div class="action" onclick="alert('Bookmark clicked!')">
+                <i class="fas fa-bookmark"></i>
+                <span>Bookmark</span>
+            </div>
+            <div class="action" onclick="alert('Download clicked!')">
+                <i class="fas fa-download"></i>
+                <span>Download</span>
+            </div>
+            <div class="action" onclick="alert('Certificate clicked!')">
+                <i class="fas fa-award"></i>
+                <span>Certificates</span>
+            </div>
+        </div>
+	
+	<script>
+        function toggleBookmark(course, element) {
+            let isBookmarked = localStorage.getItem("bookmark-" + course) === "true";
+
+            if (isBookmarked) {
+                localStorage.removeItem("bookmark-" + course);
+                element.style.color = "gray"; // Not bookmarked
+            } else {
+                localStorage.setItem("bookmark-" + course, "true");
+                element.style.color = "gold"; // Bookmarked
+            }
+
+            updateBookmarks();
+        }
+
+        function updateBookmarks() {
+            let bookmarkSection = document.querySelector(".quick-actions .action i.fa-bookmark");
+            let hasBookmarks = Object.keys(localStorage).some(key => key.startsWith("bookmark-"));
+
+            if (hasBookmarks) {
+                bookmarkSection.style.color = "gold"; // Highlight if any bookmark exists
+            } else {
+                bookmarkSection.style.color = ""; // Default color
+            }
+        }
+
+        function loadBookmarks() {
+            document.querySelectorAll(".bookmark").forEach(icon => {
+                let course = icon.parentElement.textContent.trim();
+                if (localStorage.getItem("bookmark-" + course) === "true") {
+                    icon.style.color = "gold"; // Keep the bookmarked courses gold
+                }
+            });
+
+            updateBookmarks();
+        }
+
+        document.addEventListener("DOMContentLoaded", loadBookmarks);
+    </script>
+
+    <!-- Bottom Menu-->
+   <div class="bottom-menu">
+        <button onclick="window.location.href='home.html'">🏠</button>
+        <button onclick="window.location.href='dashboard.html'">📖</button>
+        <button onclick="window.location.href='messenger.html'">💬</button>
+        <button onclick="window.location.href='profile.html'">👤</button>
+    </div>
+
+</body>
+</html>

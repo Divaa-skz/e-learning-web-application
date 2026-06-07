@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Continue Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+			display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+        .continue-container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+			margin: auto;
+            padding: 20px;
+            padding-bottom: 90px; /* Space for bottom menu */
+            box-sizing: border-box;
+			color: #D5DBDB; /* Very Light Gray */
+			height: 100vh; /* Ensure it fills the screen */
+        }
+		.header {
+            display: flex;
+            align-items: center;
+			padding: 10px 0;
+            margin-bottom: 10px; /* Reduce space below header */
+        }
+		.back-button {
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+		.course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+		#continue-courses {
+            width: 100%;
+            max-width: 420px;
+        }
+        .category-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .category-buttons button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #77AFC8;
+            color: white;
+        }
+        .course-card {
+            background: #5D6D7E;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .course-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .course-card h3 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+        .course-card button {
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+		
+		/* Bottom Menu - Fixed Position and Correct Sizing */
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+			max-width: 420px; /* Android screen size */
+            background: #34495E;
+            padding: 10px 0; /* Bigger padding */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+			left: 50%;
+            transform: translateX(-50%);
+			border-top: 1px solid #ddd;
+        }
+        .bottom-menu button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            flex: 1;
+			padding: 10px 0; /* Make touch area bigger */
+        }
+    </style>
+</head>
+<body>
+    <div class="continue-container">
+	    <div class="header">
+	        <span class="back-button" onclick="history.back()">←</span>
+            <h2>Continue</h2>
+		</div>
+        <div class="category-buttons">
+		    <a href="continue.html" style="text-decoration: none; color: black; font-weight: bold;">
+            <button>Continue Courses</button>
+			</a>
+        </div>
+
+        <!-- Moved inside the container -->
+		<div id="continue-courses"></div>
+	</div>
+
+    <script>
+        function loadContinueCourses() {
+            const container = document.getElementById("continue-courses");
+            container.innerHTML = "";
+
+            console.log("LocalStorage Data:", localStorage); // Debugging log
+
+            let continueCourses = JSON.parse(localStorage.getItem("continueCourses")) || [];
+            let completedCourses = JSON.parse(localStorage.getItem("completedCourses")) || [];
+
+            // Filter out completed courses from continueCourses
+            continueCourses = continueCourses.filter(course => !completedCourses.includes(course));
+
+            // Update LocalStorage to remove completed courses
+            localStorage.setItem("continueCourses", JSON.stringify(continueCourses));
+
+            if (continueCourses.length === 0) {
+                container.innerHTML = "<p>No courses to continue.</p>"; // Show message if empty
+                return;
+            }
+
+            continueCourses.forEach(course => {
+                let div = document.createElement("div");
+                div.classList.add("course-card"); // Styling
+                div.innerHTML = `
+                    <h3>${course}</h3>
+                    <button onclick="window.location.href='course-details.html?course=${encodeURIComponent(course)}'">Continue</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        window.onload = loadContinueCourses;
+    </script>
+    
+    <div class="bottom-menu">
+        <button onclick="window.location.href='home.html'">🏠</button>
+        <button onclick="window.location.href='dashboard.html'">📖</button>
+        <button onclick="window.location.href='messenger.html'">💬</button>
+        <button onclick="window.location.href='profile.html'">👤</button>
+    </div>
+</body>
+</html>

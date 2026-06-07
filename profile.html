@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+            padding: 20px;
+            box-sizing: border-box;
+            height: 100vh;
+			padding-bottom: 90px; /* Space for bottom menu */
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+            justify-content: space-between;
+            font-size: 22px;
+            font-weight: bold;
+			padding: 10px;
+		    background: #34495E;
+		    color: #D5DBDB; /* Very Light Gray */
+        }
+
+        .profile-header img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            color: gray;
+        }
+
+        .edit-icon {
+            float: right;
+            cursor: pointer;
+        }
+
+        .profile-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .profile-menu li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px;
+            background:#5D6D7E;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .profile-menu li:hover {
+            background: #f9f9f9;
+        }
+
+        .profile-footer {
+            text-align: center;
+            font-size: 12px;
+            color: gray;
+            margin-top: 20px;
+        }
+
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 420px;
+            background: #34495E;
+            padding: 10px 0;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+
+        .bottom-menu button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <img src="https://via.placeholder.com/80" alt="Profile Picture">
+            <div class="profile-name" id="profile-name">Loading...<span class="edit-icon">✏️</span></div>
+            <div class="profile-email" id="profile-email">Loading...</div>
+        </div>
+		
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const storedName = localStorage.getItem("userName");
+        const storedEmail = localStorage.getItem("userEmail");
+
+        if (storedName) {
+            document.getElementById("profile-name").textContent = storedName;
+        }
+
+        if (storedEmail) {
+            document.getElementById("profile-email").textContent = storedEmail;
+        }
+    });
+</script>
+
+        <ul class="profile-menu">
+            <li onclick="window.location.href='setting.html'">
+                <span>⚙️ Setting</span> ➔
+            </li>
+            <li onclick="window.location.href='progress.html'">
+                <span>📊 My Progress</span> ➔
+            </li>
+            <li onclick="openHelpCenter()">
+                <span>🎧 Help Center</span> ➔
+            </li>
+            <li onclick="openSharePopup()">
+                <span>✈️ Share Friends</span> ➔
+            </li>
+            <li onclick="window.location.href='logout.html'">
+                <span>🚪 Log out</span> ➔
+            </li>
+        </ul>
+
+        <div class="profile-footer">
+            Privacy Policy • Terms and Conditions
+        </div>
+    </div>
+
+    <div class="bottom-menu">
+        <button onclick="window.location.href='home.html'">🏠</button>
+        <button onclick="window.location.href='dashboard.html'">📖</button>
+        <button onclick="window.location.href='messenger.html'">💬</button>
+        <button onclick="window.location.href='profile.html'">👤</button>
+    </div>
+	
+	<!-- Share Friends Popup -->
+    <div id="sharePopup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="closeSharePopup()">×</span>
+            <h2>Friends</h2>
+            <img src="https://via.placeholder.com/80" alt="Gift" class="gift-icon">
+            <p>Two weeks of Pro for you and each friend that joins!</p>
+            <p>Learning is more fun with friends!</p>
+            <div class="share-link">
+                <input type="text" value="https://yourapp.com/invite" id="inviteLink" readonly>
+                <button onclick="copyLink()">📋</button>
+            </div>
+            <button class="whatsapp-btn">📱 WhatsApp</button>
+            <button class="message-btn">💬 Message</button>
+        </div>
+    </div>
+
+    <style>
+        /* Popup Background */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Popup Content */
+        .popup-content {
+		    position: relative;
+            background: #34495E;
+            padding: 20px;
+            text-align: center;
+            width: 30%;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Close Button */
+        .close-btn {
+            position: absolute;
+			top: 10px; /* Add this to position it inside */
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+			color: white;
+            background: none;
+            border: none;
+        }
+
+        /* Gift Icon */
+        .gift-icon {
+            width: 50px;
+            margin: 10px auto;
+        }
+
+        /* Share Link */
+        .share-link {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .share-link input {
+            width: 70%;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .share-link button {
+            border: none;
+            background: #2ECC71;
+            color: white;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .whatsapp-btn, .message-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .message-btn {
+            background: #3498DB;
+            color: white;
+        }
+    </style>
+	
+    <script>
+        function openSharePopup() {
+            document.getElementById("sharePopup").style.display = "flex";
+        }
+
+        function closeSharePopup() {
+            document.getElementById("sharePopup").style.display = "none";
+        }
+
+        function copyLink() {
+            var copyText = document.getElementById("inviteLink");
+            copyText.select();
+            document.execCommand("copy");
+            alert("Link copied!");
+        }
+    </script>
+
+    <!-- Help Center Popup -->
+    <div id="helpCenterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-btn" onclick="closeHelpCenter()">×</span>
+                <h2>Help Center</h2>
+            </div>
+            <div class="modal-body">
+                <input type="text" placeholder="🔍 Search" class="search-box">
+                <button class="help-btn">Subscriptions</button>
+                <button class="help-btn">Account</button>
+                <button class="help-btn">About Us</button>
+                <button class="help-btn">Web</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Help Center Modal Background */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background: #1a1a2e;
+            color: white;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Close Button */
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+        /* Search Box */
+        .search-box {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            background: #333;
+            color: white;
+        }
+
+        /* Help Buttons */
+        .help-btn {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            background: #222;
+            color: #b19cd9;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .help-btn:hover {
+            background: #333;
+        }
+	</style>
+		
+	<script>
+		function openHelpCenter() {
+            document.getElementById("helpCenterModal").style.display = "flex";
+        }
+
+        function closeHelpCenter() {
+            document.getElementById("helpCenterModal").style.display = "none";
+        }
+    </script>
+</body>
+</html>

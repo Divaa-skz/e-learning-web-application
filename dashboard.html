@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+			display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+        .dashboard-container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+			margin: auto;
+            padding: 20px;
+            padding-bottom: 90px; /* Space for bottom menu */
+            box-sizing: border-box;
+			color: #D5DBDB; /* Very Light Gray */
+        }
+        .category-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .category-buttons button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #77AFC8;
+            color: white;
+        }
+        .course-card {
+            background: #5D6D7E;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .course-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+        .course-card h3 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+        .course-card button {
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+		
+		/* Bottom Menu - Fixed Position and Correct Sizing */
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+			max-width: 420px; /* Android screen size */
+            background: #34495E;
+            padding: 10px 0; /* Bigger padding */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+			left: 50%;
+            transform: translateX(-50%);
+			border-top: 1px solid #ddd;
+        }
+        .bottom-menu button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            flex: 1;
+			padding: 10px 0; /* Make touch area bigger */
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Dashboard</h2>
+        <div class="category-buttons">
+		    <a href="explore.html" style="text-decoration: none; color: black; font-weight: bold;">
+            <button>Explore Courses</button>
+			</a>
+			<a href="continue.html" style="text-decoration: none; color: black; font-weight: bold;">
+            <button>Continue</button>
+			</a>
+			<a href="completed.html" style="text-decoration: none; color: black; font-weight: bold;">
+            <button>Completed</button>
+			</a>
+        </div>
+        
+        <div class="course-card">
+            <h3>Typography and Layout Design</h3>
+            <p>Visual Communication</p>
+        </div>
+        
+		<div class="course-card">
+            <h3>UI/UX Design Essentials</h3>
+            <p>Visual Techinnovations</p>
+        </div>
+		
+		<div class="course-card">
+            <h3>Adobe Photoshop Mastery</h3>
+            <p>Digital Arts</p>
+        </div>
+		
+		<div class="course-card">
+            <h3>Motion Graphics and Animation</h3>
+            <p>Motion Design</p>
+        </div>
+		
+        <div class="course-card">
+            <h3>Branding and Identity Design</h3>
+            <p>Brand Strategy</p>
+        </div>
+		
+		<div class="course-card">
+            <h3>Web Design and Devlopment</h3>
+            <p>Web Development</p>
+        </div>
+		
+		<div class="course-card">
+            <h3>Game Design and Devlopment</h3>
+            <p>Game Development</p>
+        </div>
+    </div>
+    
+    <div class="bottom-menu">
+        <button onclick="window.location.href='home.html'">🏠</button>
+        <button onclick="window.location.href='dashboard.html'">📖</button>
+        <button onclick="window.location.href='messenger.html'">💬</button>
+        <button onclick="window.location.href='profile.html'">👤</button>
+    </div>
+</body>
+</html>

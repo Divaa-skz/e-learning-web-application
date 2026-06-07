@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Course Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+			height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+            margin: auto;
+            padding: 20px;
+            padding-bottom: 90px; /* Space for bottom menu */
+            box-sizing: border-box;
+			color: #D5DBDB; /* Very Light Gray */
+			height: 100vh;
+        }
+        .back-button {
+           cursor: pointer;
+           font-size: 20px;
+           font-weight: bold;
+        }
+        .video-container {
+            position: relative;
+            width: 100%;
+			margin-bottom: 15px; /* Adjust as needed */
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+			margin-top: 30px;
+        }
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .course-info {
+            padding: 20px;
+        }
+        .course-title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .course-description {
+            margin-top: 10px;
+            color: gray;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 30px;
+        }
+        .skills span {
+            background: #5D6D7E;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        .start-button {
+            display: block;
+            width: 95%;
+            align-items: center;
+            background: #002244;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 50px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+      <span class="back-button" onclick="history.back()">←</span>
+        <div class="video-container">
+            <video id="course-video" controls>
+                <source id="video-source" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="course-info">
+            <div id="course-title" class="course-title"></div>
+            <div id="course-description" class="course-description"></div>
+            <div id="course-skills" class="skills"></div>
+            <a id="start-quiz-button" class="start-button" style="display: none;">START NOW</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+            const courseName = params.get("course");
+            
+            const courseData = {
+                "Typography and Layout Design": {
+                    video: "TypographyandLayoutDesign.mp4",
+                    description: "Learn the art of typography and layout composition to enhance design quality. Gain hands-on experience in branding and digital layouts.",
+                    skills: ["Typography", "Layout composition", "Branding", "Visual Communication", "Editorial Design"]
+                },
+                "Branding and Identity Design": {
+                    video: "BrandingandIdentity.mp4",
+                    description: "Master branding strategies, visual identity creation, and brand positioning.",
+                    skills: ["Brand Identity", "Logo Design", "Marketing", "Creative Strategy"]
+                },
+                "Web Design and Development": {
+                    video: "WebDesign.mp4",
+                    description: "Explore the fundamentals of UI/UX design and web development using HTML, CSS, and JavaScript.",
+                    skills: ["UI/UX", "HTML & CSS", "JavaScript", "Responsive Design"]
+                },
+                "Game Design and Development": {
+                    video: "GameDesign.mp4",
+                    description: "Learn game development principles, level design, and coding for interactive experiences.",
+                    skills: ["Game Mechanics", "Unity", "C# Programming", "Level Design"]
+                },
+			    "UI/UX Design Essentials": {
+                    video: "UIUXDesign.mp4",
+                    description: "Discover the key principles of user interface and user experience design. Learn how to create intuitive and visually appealing digital products.",
+                    skills: ["User Research", "Wireframing", "Prototyping", "UI Design", "UX Principles"]
+                },
+			    "Graphic Design Fundamentals": {
+                    video: "GraphicDesign.mp4",
+                    description: "Gain a solid foundation in graphic design principles, including composition, color theory, and typography, to create stunning visual content.",
+                    skills: ["Typography", "Color Theory", "Composition", "Illustration", "Branding"]
+                },
+			    "Adobe Photoshop Mastery": {
+                    video: "AdobePhotoshop.mp4",
+                    description: "Master Adobe Photoshop with in-depth techniques on image editing, retouching, and digital compositing for professional-level designs.",
+                    skills: ["Photo Editing", "Layer Management", "Retouching", "Digital Art", "Image Manipulation"]
+                },
+				"Motion Graphics and Animation": {
+                    video: "MotionGraphics.mp4",
+                    description: "Learn to create dynamic animations and motion graphics for digital media, using industry-standard tools and techniques.",
+                    skills: ["Animation", "Motion Design", "After Effects", "Storyboarding", "Video Editing"]
+                }
+            };
+
+            if (courseData[courseName]) {
+                document.getElementById("course-video").src = courseData[courseName].video;
+                document.getElementById("course-video").load();
+                document.getElementById("course-title").textContent = courseName;
+                document.getElementById("course-description").textContent = courseData[courseName].description;
+                
+                let skillsContainer = document.getElementById("course-skills");
+                skillsContainer.innerHTML = "";
+                courseData[courseName].skills.forEach(skill => {
+                    let skillTag = document.createElement("span");
+                    skillTag.textContent = skill;
+                    skillsContainer.appendChild(skillTag);
+                });
+                
+                let startButton = document.getElementById("start-quiz-button");
+                startButton.style.display = "block";
+                startButton.href = `quiz.html?course=${encodeURIComponent(courseName)}`;
+            } else {
+                document.getElementById("course-title").textContent = "Course Not Found";
+            }
+        });
+    </script>
+</body>
+</html>

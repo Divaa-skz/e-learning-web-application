@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 user-scalable=no">
+    <title>Login Your E-learning App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 20px;
+            border-radius: 50px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+		.password-container {
+            position: relative;
+            width: 90%;
+            display: inline-block;
+        }
+        .password-container input {
+            width: 90%;
+            padding-right: 10px; /* Space for the show button */
+        }
+        .show-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: blue;
+        }
+        .password-requirements {
+            font-size: 10px;
+            color: black;
+            text-align: left;
+            width: 80%;
+            margin-bottom: 15px; /* This adds space only before the login button */
+        }
+		.password-requirements ul {
+            margin: 0px 0 0 0; /* Remove extra margin from the list */
+            padding-left: 40px;
+        }
+        button {
+            width: 50%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login Your Account</h2>
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Gmail">
+		
+		 <div class="password-container">
+            <input type="password" id="password" placeholder="Password">
+            <button type="button" class="show-password" onclick="togglePassword()">Show</button>
+        </div>
+
+        <div class="password-requirements">
+            <ul>
+            <li>At least one uppercase letter (A-Z)</li>
+            <li>one number (0-9)</li>
+            <li>one special character (@, #, $, %, etc.)</li>
+            <li>Minimum 6 characters in total</li>
+    </ul>
+        </div>
+
+        <button onclick="login()">Login</button>
+    </div>
+    
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const showButton = document.querySelector('.show-password');
+            
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                showButton.textContent = "Hide";
+            } else {
+                passwordField.type = "password";
+                showButton.textContent = "Show";
+            }
+        }
+
+        function login() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Regular Expression for Password: At least one uppercase, one number, one special character
+            const passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
+
+            // Check if fields are empty
+            if (!name || !email || !password) {
+                alert("⚠️ All fields are required! Please fill them out.");
+                return;
+            }
+
+            // Validate email format
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("⚠️ Please enter a valid email address!");
+                return;
+            }
+
+            // Validate password
+            if (!passwordPattern.test(password)) {
+                alert("⚠️ Password must contain:\n At least one uppercase letter\n One number\n One special character (@, #, $, etc.)\n Minimum 6 characters");
+                return;
+            }
+
+            // Store user details in localStorage
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
+            
+			// Redirect to splash screen instead of home directly
+            window.location.href = 'splashcover.html';
+        }
+    </script>
+</body>
+</html>

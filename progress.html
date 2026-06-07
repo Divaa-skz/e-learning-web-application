@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>My Progress</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+            margin: auto;
+            padding: 20px;
+            box-sizing: border-box;
+            color: #D5DBDB;
+            border-radius: 10px;
+			height: 100vh;
+        }
+		.back-button {
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        h2 {
+            text-align: center;
+        }
+        .progress-list {
+            list-style: none;
+            padding: 0;
+        }
+        .progress-item {
+            background: #5D6D7E;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .certificate-section {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #2C3E50;
+            border-radius: 10px;
+        }
+        .certificate-button {
+            background: #27AE60;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+	    <span class="back-button" onclick="history.back()">←</span>
+        <h2>My Progress</h2>
+        <ul class="progress-list" id="progress-list">
+            <!-- Completed courses will be added here dynamically -->
+        </ul>
+
+        <div class="certificate-section">
+            <h3>My Certificates</h3>
+            <p>Complete courses to earn scores & certificates.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const progressData = JSON.parse(localStorage.getItem("quizResults")) || {}; 
+            const progressList = document.getElementById("progress-list");
+
+            progressList.innerHTML = ""; // Clear previous content
+
+            if (Object.keys(progressData).length === 0) {
+                progressList.innerHTML = "<p>No completed courses yet.</p>";
+                return;
+            }
+
+            Object.keys(progressData).forEach(course => {
+			    console.log("Checking course in progress:", course, progressData[course]); // Debugging
+                const { score, medal } = progressData[course]; // <- Might be missing certificate
+
+                let medalText = medal ? `🏅 ${medal} Medal` : "";
+                let certText = score === 100 ? "🎓 Certificate Earned!" : "No Certificate";
+
+                const li = document.createElement("li");
+                li.classList.add("progress-item");
+                li.innerHTML = `
+                    <strong>${course}</strong> - Score: ${score}% ${medalText}<br>
+                    ${certText}
+                `;
+                progressList.appendChild(li);
+            });
+        });
+    </script>
+</body>
+</html>

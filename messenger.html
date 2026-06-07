@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <title>Inbox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .inbox-container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+			height: 100vh;
+            background: #34495E;
+			margin: auto;
+            padding: 20px;
+            box-sizing: border-box;
+			padding-bottom: 90px; /* Space for bottom menu */
+        }
+
+        .inbox-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+			padding: 10px;
+		    background: #34495E;
+		    color: #D5DBDB; /* Very Light Gray */
+		}
+
+		.back-button {
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .bell-icon {
+            font-size: 20px;
+            cursor: pointer;
+			color: blue; /* Change color to make sure it's visible */
+		}
+
+        .message-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .message-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #5D6D7E;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .message-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .message-text {
+            flex-grow: 1;
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: gray;
+        }
+
+        .bottom-menu {
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 420px; /* Android screen size */
+            background: #34495E;
+            padding: 10px 0; /* Bigger padding */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+			left: 50%;
+            transform: translateX(-50%);
+			border-top: 1px solid #ddd;
+        }
+
+        .bottom-menu button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            flex: 1;
+			padding: 10px 0; /* Make touch area bigger */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="inbox-container">
+        <div class="inbox-header">
+            <span class="back-button" onclick="history.back()">←</span>
+            Inbox
+            <i class="fas fa-bell bell-icon" onclick="window.location.href='notification.html'"></i>
+        </div>
+
+        <ul class="message-list">
+            <li class="message-item">
+                <img src="https://via.placeholder.com/40" alt="Michael">
+                <div class="message-text">
+                    <strong>Michael</strong> <br>
+                    <span>Hello! Good Morning.</span>
+                </div>
+                <span class="message-time">1:24 pm</span>
+            </li>
+
+            <li class="message-item">
+                <img src="https://via.placeholder.com/40" alt="Daniel">
+                <div class="message-text">
+                    <strong>Daniel</strong> <br>
+                    <span>Are you complete UI/UX Design Ess...</span>
+                </div>
+                <span class="message-time">1:00 pm</span>
+            </li>
+
+            <li class="message-item">
+                <img src="https://via.placeholder.com/40" alt="Angel">
+                <div class="message-text">
+                    <strong>Angel</strong> <br>
+                    <span>Hey!!</span>
+                </div>
+                <span class="message-time">10:00 pm</span>
+            </li>
+
+            <li class="message-item">
+                <img src="https://via.placeholder.com/40" alt="Jenny">
+                <div class="message-text">
+                    <strong>Jenny</strong> <br>
+                    <span>Finished?</span>
+                </div>
+                <span class="message-time">9:30 pm</span>
+            </li>
+
+            <li class="message-item">
+                <img src="https://via.placeholder.com/40" alt="Jackson">
+                <div class="message-text">
+                    <strong>Jackson</strong> <br>
+                    <span>Hello! Good Morning...</span>
+                </div>
+                <span class="message-time">7:00 am</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="bottom-menu">
+        <button onclick="window.location.href='home.html'">🏠</button>
+        <button onclick="window.location.href='dashboard.html'">📖</button>
+        <button onclick="window.location.href='messenger.html'">💬</button>
+        <button onclick="window.location.href='profile.html'">👤</button>
+    </div>
+
+</body>
+</html>

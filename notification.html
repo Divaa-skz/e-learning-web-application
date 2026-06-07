@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Notifications</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+			display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+		
+		.notification-container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size*/
+            background: #34495E;
+			margin: auto;
+            padding: 20px;
+            box-sizing: border-box;
+			height: 100vh;
+			padding-bottom: 90px; /* Space for bottom menu */
+		}
+		
+		.notification-header {
+		    display: flex;
+            justify-content: center; /* Center the text */
+            align-items: center;
+			position: relative; /* Needed for absolute back button */
+		    font-size: 22px;
+			font-weight: bold;
+			margin-bottom: 30px;
+			padding: 10px;
+		    background: #34495E;
+		    color: #D5DBDB; /* Very Light Gray */
+		}
+		
+		.back-button {
+            font-size: 20px;
+            cursor: pointer;
+			position: absolute;
+            left: 10px; /* Keeps it on the left */
+        }
+		
+        .notification-card {
+            background: #5D6D7E;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="notification-container">
+        <div class="notification-header">
+		    <span class="back-button" onclick="history.back()">←</span>
+		    Notifications
+		</div>
+
+        <div class="notification-card">
+            📢 New course available: "Advanced UX Design"!
+        </div>
+
+        <div class="notification-card">
+            ✅ Your course "Branding Basics" is now 50% completed.
+        </div>
+
+        <div class="notification-card">
+            🔔 Reminder: Your assignment is due tomorrow.
+        </div>
+
+        <div class="notification-card">
+            🎉 Congrats! You earned a new certificate.
+        </div>
+    </div>
+
+</body>
+</html>

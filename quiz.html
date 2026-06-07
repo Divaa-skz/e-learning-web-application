@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+			height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px; /* Matches Android screen size */
+            background: #34495E;
+			margin: auto;
+            padding: 20px;
+            box-sizing: border-box;
+			color: white;
+			height: 100vh;
+        }
+		.back-button {
+           cursor: pointer;
+           font-size: 20px;
+           font-weight: bold;
+		}
+        .question {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+		.question + .question {
+            margin-top: 20px; /* Adds space between questions */
+        }
+        .option {
+            display: block;
+            background: #ddd;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+			width: 100%;
+            border: none;
+            font-size: 16px;
+			transition: 0.5s ease;
+        }
+		.option-btn.correct {
+            background: green;
+            color: white;
+        }
+        .option-btn.wrong {
+            background: red;
+            color: white;
+        }
+        .submit-button {
+            background: #002244;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            text-decoration: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+	    <span class="back-button" onclick="history.back()">←</span>
+	    <div id="quiz-container">
+		    <h2>Loading Quiz...</h2>
+        </div>
+    </div>
+		
+	<script>
+        // Define Questions for Each Course
+        const quizData = {
+            "Typography and Layout Design": [
+                {
+                    question: "What is the main purpose of typography in design?",
+                    options: ["To make text readable and appealing", "To add more colors", "To create animations"],
+                    answer: "To make text readable and appealing"
+                },
+                {
+                    question: "Which font type is best for printed books?",
+                    options: ["Sans-serif", "Serif", "Script"],
+                    answer: "Serif"
+                }
+            ],
+            "Branding and Identity Design": [
+                {
+                    question: "What is a brand identity?",
+                    options: ["A company's logo and color scheme", "A company's mission and values", "A company's social media presence"],
+                    answer: "A company's logo and color scheme"
+                },
+                {
+                    question: "Which color is often used to symbolize trust?",
+                    options: ["Red", "Blue", "Yellow"],
+                    answer: "Blue"
+                }
+            ],
+            "Web Design and Development": [
+                {
+                    question: "What does HTML stand for?",
+                    options: ["Hyper Text Markup Language", "High Tech Machine Learning", "Home Tool Management Language"],
+                    answer: "Hyper Text Markup Language"
+                },
+                {
+                    question: "Which CSS property is used to change text color?",
+                    options: ["font-style", "color", "background-color"],
+                    answer: "color"
+                }
+            ],
+			"Game Design and Development": [
+                {
+                    question: "What does FPS stand for in gaming?",
+                    options: ["Frames Per Second", "First Person Shooter", "Fast Player Speed"],
+                    answer: "Frames Per Second"
+                },
+                {
+                    question: "Which software is commonly used to create 3D game assets?",
+                    options: ["Photoshop", "Unity", "Blender"],
+                    answer: "Blender"
+                }
+            ],
+            "UI/UX Design Essentials": [
+                {
+                    question: "What is the key difference between UI and UX?",
+                    options: ["UI is about looks, UX is about experience", "UI and UX are the same", "UX is only about coding"],
+                    answer: "UI is about looks, UX is about experience"
+                },
+                {
+                    question: "Which color is often used for error messages?",
+                    options: ["Blue", "Green", "Red"],
+                    answer: "Red"
+                }
+            ],
+            "Graphic Design Fundamentals": [
+                {
+                    question: "Which software is best for vector graphic design?",
+                    options: ["Photoshop", "Illustrator", "Lightroom"],
+                    answer: "Illustrator"
+                },
+                {
+                    question: "Which design principle is about arranging elements in a way that guides the viewer's eye?",
+                    options: ["Balance", "Hierarchy", "Contrast"],
+                    answer: "Hierarchy"
+                }
+            ],
+            "Adobe Photoshop Mastery": [
+                {
+                    question: "Which tool in Photoshop is used to remove backgrounds?",
+                    options: ["Brush Tool", "Magic Wand Tool", "Eraser Tool"],
+                    answer: "Magic Wand Tool"
+                },
+                {
+                    question: "Which file format supports transparency in Photoshop?",
+                    options: ["JPEG", "PNG", "BMP"],
+                    answer: "PNG"
+                }
+            ],
+			"Motion Graphics and Animation": [
+                {
+                    question: "Which software is most commonly used for motion graphics?",
+                    options: ["Adobe Illustrator", "Adobe After Effects", "Adobe Photoshop"],
+                    answer: "Adobe After Effects"
+                },
+                {
+                    question: "What is the purpose of keyframes in animation?",
+                    options: ["To add text", "To control movement over time", "To change colors"],
+                    answer: "To control movement over time"
+                }
+            ]
+			
+        };
+		
+		document.addEventListener("DOMContentLoaded", function () {
+            const params = new URLSearchParams(window.location.search);
+            const courseName = params.get("course")?.trim(); // Trim spaces and fix any issues
+            console.log("Course Name from URL:", courseName); // Debugging
+
+            if (!courseName || !quizData[courseName]) {
+                document.getElementById("quiz-container").innerHTML = "<p>No questions available.</p>";
+                return;
+            }
+
+            loadQuiz(courseName);
+        });
+
+        function loadQuiz(courseName) {
+            const quizContainer = document.getElementById("quiz-container");
+            quizContainer.innerHTML = `<h2>${courseName} Quiz</h2>`;
+
+             quizData[courseName].forEach((q, index) => {
+                const questionBlock = document.createElement("div");
+                questionBlock.classList.add("question-block");
+                questionBlock.innerHTML = `
+                    <h3>Question ${index + 1}</h3>
+                    <p>${q.question}</p>
+                    ${q.options.map(option => 
+                        `<button class="option-btn" onclick="checkAnswer(this, '${q.answer}')">${option}</button>`
+                    ).join("")}
+                `;
+                quizContainer.appendChild(questionBlock);
+            });
+
+            quizContainer.innerHTML += `<button class="submit-button" onclick="submitQuiz('${courseName}')">Submit</button>`;
+        }
+
+        function checkAnswer(button, correctAnswer) {
+            const questionBlock = button.closest(".question-block");
+            const buttons = questionBlock.querySelectorAll(".option-btn");
+
+            buttons.forEach(btn => {
+                btn.disabled = true;
+
+                if (btn.innerText === correctAnswer) {
+                    btn.classList.add("correct");
+                } else {
+                    btn.classList.add("wrong");
+                }
+
+                // Make sure only the clicked one is marked as 'selected'
+                btn.classList.remove("selected");
+            });
+
+            // Mark the one the user actually clicked
+            button.classList.add("selected");
+        }
+		
+		function submitQuiz(courseName) {
+            if (!courseName) {
+                console.error("Error: courseName is undefined or null!");
+                return;
+            }
+
+            console.log("Submitting quiz for course:", courseName);
+
+            let totalQuestions = quizData[courseName]?.length || 0;
+            let score = 0;
+
+            // Check answers and calculate score
+            document.querySelectorAll(".question-block").forEach((block) => {
+                const selected = block.querySelector(".option-btn.selected");
+                if (selected && selected.classList.contains("correct")) {
+                    score += 50;
+                }
+            });
+			
+			console.log("Total Questions:", totalQuestions);
+            console.log("Final Score for", courseName, ":", score);
+
+            // Get existing quiz results or create an empty object
+            let quizResults = JSON.parse(localStorage.getItem("quizResults")) || {};
+			
+			console.log("Before saving, existing quizResults:", quizResults); // Debugging
+
+            // Update progress for this course
+            quizResults[courseName] = { score: score };
+
+            // Award medals and certificates
+            if (score === 100) {
+                quizResults[courseName].medal = "Gold";
+                quizResults[courseName].certificate = true;
+            } else if (score === 50) {
+                quizResults[courseName].medal = "Silver";
+                quizResults[courseName].certificate = false;
+            } else {
+                quizResults[courseName].medal = null;
+                quizResults[courseName].certificate = false;
+            }
+
+            // Save the updated progress in localStorage
+            localStorage.setItem("quizResults", JSON.stringify(quizResults));
+			
+			console.log("After saving, updated quizResults:", JSON.parse(localStorage.getItem("quizResults"))); // Debugging
+			
+            // Store the course as completed
+            let completedCourses = JSON.parse(localStorage.getItem("completedCourses")) || [];
+            let continueCourses = JSON.parse(localStorage.getItem("continueCourses")) || [];
+			
+			console.log("Completed Courses Before:", completedCourses);
+            console.log("Continue Courses Before:", continueCourses);
+
+            // Remove from "Continue" and Add to "Completed"
+            continueCourses = continueCourses.filter(course => course !== courseName);
+            if (!completedCourses.includes(courseName)) {
+                completedCourses.push(courseName);
+            }
+
+            localStorage.setItem("continueCourses", JSON.stringify(continueCourses));
+            localStorage.setItem("completedCourses", JSON.stringify(completedCourses));
+			
+			console.log("Continue Courses (after submit):", continueCourses);
+            console.log("Completed Courses (after submit):", completedCourses);
+
+            localStorage.setItem("lastVisitedPage", "completed.html");
+
+            window.location.href = "completed.html";
+        }
+    </script>
+
+</body>
+</html>
+
